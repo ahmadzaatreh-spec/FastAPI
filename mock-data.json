@@ -1,0 +1,241 @@
+{
+    "categories": [
+        "CSS",
+        "React",
+        "Testing",
+        "TypeScript",
+        "Performance",
+        "Career"
+    ],
+    "authors": [
+        {
+            "id": 1,
+            "name": "Emily Johnson",
+            "role": "Frontend developer"
+        },
+        {
+            "id": 2,
+            "name": "Michael Williams",
+            "role": "Full-stack developer"
+        },
+        {
+            "id": 3,
+            "name": "Sophia Brown",
+            "role": "QA engineer"
+        },
+        {
+            "id": 4,
+            "name": "James Davis",
+            "role": "Tech lead"
+        }
+    ],
+    "posts": [
+        {
+            "id": 1,
+            "title": "Why I switched to CSS Grid",
+            "category": "CSS",
+            "author_id": 1,
+            "created_at": "2026-12-14T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-1/800/450",
+            "body": "For years I built every layout with flexbox. Grid felt like overkill until I rebuilt our dashboard with it and deleted half of the wrapper divs. Here is what changed, and when I still reach for flexbox."
+        },
+        {
+            "id": 2,
+            "title": "A beginner's guide to Server Components",
+            "category": "React",
+            "author_id": 2,
+            "created_at": "2026-12-12T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-2/800/450",
+            "body": "Server Components changed how I think about React. Instead of fetching in an effect and juggling loading flags, the component itself waits for its data and sends finished HTML to the browser."
+        },
+        {
+            "id": 3,
+            "title": "Testing forms the way users use them",
+            "category": "Testing",
+            "author_id": 3,
+            "created_at": "2026-12-10T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-3/800/450",
+            "body": "Stop testing state and start testing what people see. Find inputs by their label, type like a user, click the button and check the message on screen. Your tests get shorter and catch real bugs."
+        },
+        {
+            "id": 4,
+            "title": "10 tips for readable TypeScript",
+            "category": "TypeScript",
+            "author_id": 4,
+            "created_at": "2026-12-08T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-4/800/450",
+            "body": "Name things for what they mean, prefer unions over booleans, let inference do the work, and keep types next to the code that uses them. Ten small habits that make a codebase easier to read."
+        },
+        {
+            "id": 5,
+            "title": "How caching made our app 3x faster",
+            "category": "Performance",
+            "author_id": 1,
+            "created_at": "2026-12-06T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-5/800/450",
+            "body": "Most of our pages showed data that changed once a day, yet we fetched it on every request. Caching the right things, and only those, cut our load time by two thirds."
+        },
+        {
+            "id": 6,
+            "title": "Accessible modals from scratch",
+            "category": "React",
+            "author_id": 3,
+            "created_at": "2026-12-04T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-6/800/450",
+            "body": "A modal needs more than a dark overlay. Focus has to move into it, stay inside it, and return when it closes, and Escape must close it. Here is a checklist and a small implementation."
+        },
+        {
+            "id": 7,
+            "title": "What I learned from my first code review",
+            "category": "Career",
+            "author_id": 2,
+            "created_at": "2026-12-02T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-7/800/450",
+            "body": "My first pull request came back with 23 comments. It stung, but almost every one taught me something. How to read review feedback without taking it personally, and how to give it."
+        },
+        {
+            "id": 8,
+            "title": "Git commits your teammates will thank you for",
+            "category": "Career",
+            "author_id": 4,
+            "created_at": "2026-11-30T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-8/800/450",
+            "body": "One change per commit, a message that says why, and no 'fix stuff'. Small commits make reviews faster and make it easy to find the change that broke something."
+        },
+        {
+            "id": 9,
+            "title": "Debugging with the Network tab",
+            "category": "Performance",
+            "author_id": 1,
+            "created_at": "2026-11-28T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-9/800/450",
+            "body": "Before you add a console.log, open the Network tab. Status codes, request bodies, timing and what was cached: most data bugs are visible there in seconds."
+        },
+        {
+            "id": 10,
+            "title": "Loading states that don't annoy users",
+            "category": "React",
+            "author_id": 2,
+            "created_at": "2026-11-26T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-10/800/450",
+            "body": "A spinner for 100 ms feels like a glitch, and a blank page for 3 seconds feels broken. Skeletons, streaming and showing what you already have make waiting feel shorter."
+        },
+        {
+            "id": 11,
+            "title": "Why your images make the page jump",
+            "category": "CSS",
+            "author_id": 3,
+            "created_at": "2026-11-24T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-11/800/450",
+            "body": "An image without a width and height takes no space until it loads, then pushes everything down. Reserve the space and the jump disappears."
+        },
+        {
+            "id": 12,
+            "title": "Splitting a big component the right way",
+            "category": "React",
+            "author_id": 4,
+            "created_at": "2026-11-22T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-12/800/450",
+            "body": "A 400-line component is hard to read and hard to test. Split by responsibility, not by size: data, layout and interaction usually want to live in different places."
+        },
+        {
+            "id": 13,
+            "title": "Mocking fetch without losing your mind",
+            "category": "Testing",
+            "author_id": 3,
+            "created_at": "2026-11-20T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-13/800/450",
+            "body": "Mock at the edge of your app, not inside every component. One fake for the network keeps tests honest and easy to change when the API does."
+        },
+        {
+            "id": 14,
+            "title": "Generics explained with real examples",
+            "category": "TypeScript",
+            "author_id": 2,
+            "created_at": "2026-11-18T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-14/800/450",
+            "body": "A generic is a type with a blank to fill in. Once you see it that way, useState<string>, Array<Post> and your own helpers all read the same."
+        },
+        {
+            "id": 15,
+            "title": "Container queries in practice",
+            "category": "CSS",
+            "author_id": 1,
+            "created_at": "2026-11-16T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-15/800/450",
+            "body": "Media queries look at the screen; container queries look at the box. Cards that adapt to their column, not the window, are finally simple to build."
+        },
+        {
+            "id": 16,
+            "title": "Snapshot tests: when they help and when they hurt",
+            "category": "Testing",
+            "author_id": 4,
+            "created_at": "2026-11-14T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-16/800/450",
+            "body": "A snapshot that nobody reads is just a file that fails. Keep them small, name what they protect, and prefer explicit assertions for behaviour."
+        },
+        {
+            "id": 17,
+            "title": "Strict mode is your friend",
+            "category": "TypeScript",
+            "author_id": 1,
+            "created_at": "2026-11-12T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-17/800/450",
+            "body": "Turning on strict mode in an old project produces hundreds of errors. Each one is a bug that was waiting. How we fixed them one folder at a time."
+        },
+        {
+            "id": 18,
+            "title": "Measuring before optimizing",
+            "category": "Performance",
+            "author_id": 4,
+            "created_at": "2026-11-10T09:00:00Z",
+            "cover_image": "https://picsum.photos/seed/devblog-18/800/450",
+            "body": "Guessing where an app is slow is usually wrong. Lighthouse, the Performance panel and real user timings tell you what to fix first."
+        },
+        {
+            "title": "Learning FastAPI",
+            "body": "My first POST request.",
+            "category": "React",
+            "author_id": 1,
+            "cover_image": null,
+            "id": 19,
+            "created_at": "2026-12-13T12:23:52.327063+00:00"
+        },
+        {
+            "title": "Learning FastAPI",
+            "body": "My first POST request.",
+            "category": "React",
+            "author_id": 1,
+            "cover_image": null,
+            "id": 20,
+            "created_at": "2026-12-13T12:23:54.894134+00:00"
+        },
+        {
+            "title": "helweh",
+            "body": "eqel khara",
+            "category": "React",
+            "author_id": 4,
+            "cover_image": null,
+            "id": 21,
+            "created_at": "2026-12-13T12:25:23.089986+00:00"
+        },
+        {
+            "title": "ayah haja",
+            "body": "iuewbfuwbefibwef",
+            "category": "React",
+            "author_id": 3,
+            "cover_image": null,
+            "id": 22,
+            "created_at": "2026-12-13T13:43:54.656214+00:00"
+        },
+        {
+            "title": "ahmad ",
+            "body": "dddd",
+            "category": "CSS",
+            "author_id": 1,
+            "cover_image": "null",
+            "id": 23,
+            "created_at": "2026-12-13T14:05:16.230312+00:00"
+        }
+    ]
+}
