@@ -18,6 +18,7 @@ A database-backed FastAPI backend for authors, categories, and blog posts.
 app/
 ├── database.py
 ├── main.py
+├── seed.py
 ├── models/
 │   ├── author.py
 │   ├── category.py
@@ -60,7 +61,7 @@ cp .env.example .env
 |---|---|
 | `POSTGRES_USER` | `fastapi` |
 | `POSTGRES_PASSWORD` | `fastapi` |
-| `POSTGRES_DB` | `fastapi` |
+| `POSTGRES_DB` | Set in `.env` |
 | `POSTGRES_HOST` | `db` |
 | `POSTGRES_PORT` | `5432` |
 
@@ -79,6 +80,65 @@ docker compose down
 ```
 
 Do not use `docker compose down -v`.
+
+The API container waits for PostgreSQL to become healthy, runs
+`alembic upgrade head`, and starts Uvicorn only if migrations succeed.
+
+## Seed development data
+
+The API container mounts the project-root `mock-data.json` read-only as
+`/app/mock-data.json`. The seeder reads this file using the `MOCK_DATA_FILE`
+configuration:
+
+```bash
+docker compose exec api python -m app.seed
+```
+
+The seeder preserves author and post IDs from the JSON, creates categories
+from the JSON category names, parses timezone-aware `createdAt` values, and
+synchronizes PostgreSQL sequences. It inserts data only when the authors,
+categories, and posts tables are all empty. If any table already contains
+records, it skips without changing or deleting anything. Seeding is not run
+automatically at application startup.
+
+## Database migrations
+
+Generate a migration after changing SQLAlchemy models:
+
+```bash
+docker compose exec api alembic revision --autogenerate -m "describe the change"
+```
+
+Migration files are stored in the workspace under `alembic/versions/`.
+Review the generated `upgrade()` and `downgrade()` before applying them.
+
+Apply pending migrations:
+
+```bash
+docker compose exec api alembic upgrade head
+```
+
+Check the currently applied revision and migration history:
+
+```bash
+docker compose exec api alembic current
+docker compose exec api alembic history
+```
+
+Check whether model changes need a new migration:
+
+```bash
+docker compose exec api alembic check
+```
+
+Roll back one revision:
+
+```bash
+docker compose exec api alembic downgrade -1
+```
+
+Review the downgrade script and back up the database first. A downgrade may
+remove tables or columns and their data.
 
 ## API
 
@@ -143,7 +203,7 @@ Connect from the host:
 ```text
 Host: localhost
 Port: 5432
-Database: fastapi
-User: fastapi
-Password: fastapi
+Database: value of POSTGRES_DB in .env
+User: value of POSTGRES_USER in .env
+Password: value of POSTGRES_PASSWORD in .env
 ```

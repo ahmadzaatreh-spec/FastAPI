@@ -1,24 +1,15 @@
-from contextlib import asynccontextmanager
-
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app import models
-from app.database import engine, get_db
+from app.database import get_db
 from app.routers.authors import router as authors_router
 from app.routers.categories import router as categories_router
 from app.routers.posts import router as posts_router
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    models.Base.metadata.create_all(bind=engine)
-    yield
-
-
-app = FastAPI(title="Dev-Blog API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Dev-Blog API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],

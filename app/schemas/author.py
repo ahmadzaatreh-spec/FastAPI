@@ -18,3 +18,7 @@ class AuthorResponse(AuthorCreate):
     model_config = ConfigDict(from_attributes=True)
 
     id: int = Field(gt=0)
+
+
+class AuthorWithPostCount(AuthorResponse):
+    total_posts: int = Field(ge=0)

@@ -3,14 +3,18 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models.author import Author
-from app.schemas.author import AuthorCreate, AuthorResponse
+from app.schemas.author import (
+    AuthorCreate,
+    AuthorResponse,
+    AuthorWithPostCount,
+)
 from app.services.authors import AuthorService
 
 router = APIRouter(prefix="/authors", tags=["Authors"])
 
 
-@router.get("", response_model=list[AuthorResponse])
-def list_authors(db: Session = Depends(get_db)) -> list[Author]:
+@router.get("", response_model=list[AuthorWithPostCount])
+def list_authors(db: Session = Depends(get_db)) -> list[dict]:
     return AuthorService(db).list_authors()
 
 
