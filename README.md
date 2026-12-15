@@ -22,10 +22,18 @@ app/
 │   ├── author.py
 │   ├── category.py
 │   └── post.py
+├── repositories/
+│   ├── authors.py
+│   ├── categories.py
+│   └── posts.py
 ├── schemas/
 │   ├── author.py
 │   ├── category.py
 │   └── post.py
+├── services/
+│   ├── authors.py
+│   ├── categories.py
+│   └── posts.py
 └── routers/
     ├── authors.py
     ├── categories.py
