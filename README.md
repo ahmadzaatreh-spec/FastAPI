@@ -101,6 +101,28 @@ categories, and posts tables are all empty. If any table already contains
 records, it skips without changing or deleting anything. Seeding is not run
 automatically at application startup.
 
+## Integration tests
+
+The test service is isolated behind the `test` Compose profile, so a normal
+`docker compose up` does not run tests. Run the entire suite with:
+
+```bash
+docker compose run --build --rm --no-deps tests
+```
+
+The testing image installs production and development dependencies, includes
+the backend and tests, then runs Pytest automatically. Testcontainers uses
+the mounted Docker socket to start a temporary PostgreSQL 16 container; the
+suite connects to its dynamically assigned address and never uses the
+development database service or volume. The test runner and temporary
+PostgreSQL container are cleaned up after the run, including normal test
+failures. Coverage results are printed in the terminal.
+
+The Docker socket grants the test container broad control of the host Docker
+Engine and is effectively a host-level privilege. It is mounted only into the
+dedicated `tests` service; run this service only with trusted test code and
+build context, preferably on an isolated development machine or CI runner.
+
 ## Database migrations
 
 Generate a migration after changing SQLAlchemy models:

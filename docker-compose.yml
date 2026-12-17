@@ -36,5 +36,25 @@ services:
       retries: 5
     restart: unless-stopped
 
+  tests:
+    profiles:
+      - test
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - testing
+
 volumes:
   postgres_data:
+
+networks:
+  testing:
+    driver: bridge

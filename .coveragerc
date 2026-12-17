@@ -1,0 +1,16 @@
+[run]
+branch = True
+source =
+    app.main
+    app.routers
+omit =
+    app/database.py
+    tests/*
+    .venv/*
+    myenv/*
+    venv/*
+    */site-packages/*
+
+[report]
+fail_under = 100
+show_missing = True

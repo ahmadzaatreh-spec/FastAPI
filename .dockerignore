@@ -8,5 +8,7 @@ __pycache__/
 .env
 .env.*
 .pytest_cache/
+.coverage
+.coverage.*
 .vscode/
 README.md
