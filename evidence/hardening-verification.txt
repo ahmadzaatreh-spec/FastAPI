@@ -1,0 +1,90 @@
+PASS: Compose configuration valid
+ Image fastapi-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 510B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 861B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.14-slim
+#3 DONE 1.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 408B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 17.52kB 0.0s done
+#5 DONE 0.1s
+
+#6 [builder 1/4] FROM docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+#6 resolve docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 0.1s done
+#6 DONE 0.1s
+
+#7 [runtime 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [runtime 3/5] COPY --from=builder /install /usr/local
+#8 CACHED
+
+#9 [builder 2/4] WORKDIR /build
+#9 CACHED
+
+#10 [builder 3/4] COPY requirements.txt .
+#10 CACHED
+
+#11 [builder 4/4] RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+#11 CACHED
+
+#12 [runtime 4/5] RUN groupadd --gid 10001 appgroup     && useradd --uid 10001                --gid 10001                --shell /usr/sbin/nologin                --no-create-home appuser
+#12 CACHED
+
+#13 [runtime 5/5] COPY . .
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.4s done
+#14 exporting manifest sha256:b6040f5160db1d7a8b8b0c9b8b49499ccfb0e86ec2a330d82b280caa6e6f8c81 0.1s done
+#14 exporting config sha256:1910f8a116b87dcaf3868cd217d20f75ca41f2ca87e8d943f88d70a771e02f8a 0.1s done
+#14 exporting attestation manifest sha256:7ae3bca2d66f18ccde0da61f36293a9c7e11670a5b8ecd29231c68b97e52d2f3 0.1s done
+#14 exporting manifest list sha256:285a9b825fed570edb071f0f03a787f4c82ab204f59149f34691a292a9c724d3
+#14 exporting manifest list sha256:285a9b825fed570edb071f0f03a787f4c82ab204f59149f34691a292a9c724d3 0.1s done
+#14 naming to docker.io/library/fastapi-api:latest done
+#14 unpacking to docker.io/library/fastapi-api:latest 0.1s done
+#14 DONE 0.9s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image fastapi-api Built 
+ Container fastapi-db-1 Running 
+ Container fastapi-redis-1 Running 
+ Container fastapi-api-1 Recreate 
+ Container fastapi-api-1 Recreated 
+ Container fastapi-db-1 Waiting 
+ Container fastapi-redis-1 Waiting 
+ Container fastapi-db-1 Healthy 
+ Container fastapi-redis-1 Healthy 
+ Container fastapi-api-1 Starting 
+ Container fastapi-api-1 Started 
+NAME              IMAGE                COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+fastapi-api-1     fastapi-api          "sh -c 'alembic upgr…"   api       8 seconds ago   Up 6 seconds (healthy)   127.0.0.1:8000->8000/tcp
+fastapi-db-1      postgres:16-alpine   "docker-entrypoint.s…"   db        2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:5432->5432/tcp
+fastapi-redis-1   redis:7-alpine       "docker-entrypoint.s…"   redis     2 minutes ago   Up 2 minutes (healthy)   6379/tcp
+/fastapi-api-1 user=10001:10001 ro=true cap_drop=[ALL] security_opt=[no-new-privileges:true]
+/fastapi-db-1 user= ro=false cap_drop=[] security_opt=[no-new-privileges:true]
+/fastapi-redis-1 user= ro=false cap_drop=[] security_opt=[no-new-privileges:true]
+uid=10001(appuser) gid=10001(appgroup) groups=10001(appgroup)
+touch: cannot touch '/app/security-test': Read-only file system
+PASS: Testing dependencies excluded
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+fastapi-api:latest   285a9b825fed        282MB         66.6MB   U    
+PASS: /root/.cache/pip does not exist
+PASS: /home/appuser/.cache/pip does not exist
+PASS: /root/.cache/pip does not exist
+PASS: /home/appuser/.cache/pip does not exist
+/fastapi-api-1 user=10001:10001 ro=true cap_drop=[ALL] security_opt=[no-new-privileges:true]
+/fastapi-db-1 user= ro=false cap_drop=[] security_opt=[no-new-privileges:true]
+/fastapi-redis-1 user= ro=false cap_drop=[] security_opt=[no-new-privileges:true]

@@ -11,12 +11,16 @@ __pycache__/
 # Git
 .git/
 .gitignore
+.github/
 
-# Environment variables
+# Environment variables and sensitive files
 .env
 .env.*
+secrets/
+backups/
 
 # Testing and coverage
+tests/
 .pytest_cache/
 .coverage
 .coverage.*
@@ -33,4 +37,11 @@ htmlcov/
 *.log
 
 # Documentation
-README.md
+*.md
+
+# Scripts and operations
+scripts/
+ops/
+
+# Verification evidence
+evidence/
