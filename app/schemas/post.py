@@ -1,3 +1,4 @@
+
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -10,12 +11,34 @@ class PostCreate(BaseModel):
     author_id: int = Field(gt=0)
     cover_image: str | None = Field(default=None, max_length=2048)
 
-    @field_validator("title", "body", "category")
+    @field_validator("title", "body", "category", mode="before")
     @classmethod
-    def strip_and_validate(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("Value cannot be empty")
+    def strip_and_validate(cls, value):
+        if isinstance(value, str):
+            return value.strip()
+        return value
+
+
+class PostUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str | None = Field(
+        default=None, min_length=3, max_length=120
+    )
+    body: str | None = Field(default=None, min_length=1)
+    category: str | None = Field(
+        default=None, min_length=1, max_length=100
+    )
+    author_id: int | None = Field(default=None, gt=0)
+    cover_image: str | None = Field(
+        default=None, max_length=2048
+    )
+
+    @field_validator("title", "body", "category", mode="before")
+    @classmethod
+    def strip_values(cls, value):
+        if isinstance(value, str):
+            return value.strip()
         return value
 
 

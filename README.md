@@ -1,231 +1,186 @@
-# Dev-Blog API
+# DevBlog — Backend
 
-A database-backed FastAPI backend for authors, categories, and blog posts.
+A RESTful API for a blogging platform built with FastAPI, PostgreSQL, SQLAlchemy, and Redis.
 
 ## Technologies
 
+- Python
 - FastAPI
-- Uvicorn
-- PostgreSQL 16
-- SQLAlchemy 2.0
-- Psycopg 3
-- Pydantic 2
+- PostgreSQL
+- SQLAlchemy
+- Alembic
+- Redis
+- Docker and Docker Compose
+- JWT authentication
+- Argon2id password hashing
+
+## Features
+
+- User registration with administrator approval.
+- Authentication and role-based authorization.
+- JWT session management and revocation.
+- User and registration management.
+- Blog post creation, retrieval, updating, and deletion.
+- Author and category management.
+- Post filtering and pagination.
+- Redis-based endpoint rate limiting.
+- Database migrations.
+- Centralized validation and error handling.
+
+## Architecture
+
+The application follows a layered architecture:
+
+Router → Service → Repository → Database
+
+- **Routers:** Handle HTTP requests and responses.
+- **Services:** Implement business logic.
+- **Repositories:** Manage database operations.
+- **Models:** Define database entities.
+- **Schemas:** Validate request and response data.
+- **Core:** Contains security, dependencies, and rate-limiting utilities.
+
+## Getting Started
+
+### Prerequisites
+
+- Docker
 - Docker Compose
+- Git
 
-## Project structure
+### Environment Configuration
 
-```text
-app/
-├── database.py
-├── main.py
-├── seed.py
-├── models/
-│   ├── author.py
-│   ├── category.py
-│   └── post.py
-├── repositories/
-│   ├── authors.py
-│   ├── categories.py
-│   └── posts.py
-├── schemas/
-│   ├── author.py
-│   ├── category.py
-│   └── post.py
-├── services/
-│   ├── authors.py
-│   ├── categories.py
-│   └── posts.py
-└── routers/
-    ├── authors.py
-    ├── categories.py
-    └── posts.py
-```
-
-## Database relationships
-
-- One author can have many posts.
-- One category can have many posts.
-- Every post belongs to one author and one category.
-- `posts.author_id` references `authors.id`.
-- `posts.category_id` references `categories.id`.
-
-## Environment variables
-
-Copy the example file and keep secrets out of source control:
+Copy the environment template:
 
 ```bash
 cp .env.example .env
 ```
 
-| Variable | Example |
-|---|---|
-| `POSTGRES_USER` | `fastapi` |
-| `POSTGRES_PASSWORD` | `fastapi` |
-| `POSTGRES_DB` | Set in `.env` |
-| `POSTGRES_HOST` | `db` |
-| `POSTGRES_PORT` | `5432` |
+Configure the database credentials and generate a JWT secret:
 
-## Docker
+```bash
+openssl rand -hex 32
+```
 
-Build and start the API and PostgreSQL:
+Set the generated value as `JWT_SECRET_KEY` in `.env`.
+
+### Start the Application
 
 ```bash
 docker compose up --build -d
 ```
 
-Stop the containers while preserving PostgreSQL data:
+Database migrations are applied automatically when the development API container starts.
+
+### Create an Administrator
 
 ```bash
-docker compose down
+docker compose exec api python -m app.scripts.create_admin
 ```
 
-Do not use `docker compose down -v`.
+Follow the script's instructions to configure the administrator account.
 
-The API container waits for PostgreSQL to become healthy, runs
-`alembic upgrade head`, and starts Uvicorn only if migrations succeed.
+## API Documentation
 
-## Seed development data
+- API: http://localhost:8000
+- Swagger UI: http://localhost:8000/docs
+- ReDoc: http://localhost:8000/redoc
 
-The API container mounts the project-root `mock-data.json` read-only as
-`/app/mock-data.json`. The seeder reads this file using the `MOCK_DATA_FILE`
-configuration:
+## API Endpoints
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | /health | Public |
+| POST | /auth/signup | Public |
+| POST | /auth/login | Public |
+| POST | /auth/logout | Authenticated |
+| GET | /auth/me | Authenticated |
+| GET | /posts | Authenticated |
+| GET | /posts/{id} | Authenticated |
+| POST | /posts | Admin |
+| PATCH | /posts/{id} | Admin |
+| DELETE | /posts/{id} | Admin |
+| GET | /authors | Authenticated |
+| GET | /authors/{id} | Authenticated |
+| POST | /authors | Admin |
+| GET | /categories | Authenticated |
+| GET | /categories/{id} | Authenticated |
+| POST | /categories | Admin |
+| GET | /admin/users/ | Admin |
+| GET | /admin/users/{id} | Admin |
+| PATCH | /admin/users/{id} | Admin |
+| PATCH | /admin/users/{id}/role | Admin |
+| POST | /admin/users/{id}/revoke-sessions | Admin |
+| GET | /admin/registrations/ | Admin |
+| GET | /admin/registrations/{id} | Admin |
+| PATCH | /admin/registrations/{id}/confirm | Admin |
+| PATCH | /admin/registrations/{id}/reject | Admin |
+| DELETE | /admin/registrations/{id} | Admin |
+
+## Roles and Permissions
+
+### User
+
+- Browse and read blog posts.
+- View their profile.
+- Log out.
+
+### Administrator
+
+- Create, update, and delete posts.
+- Manage users and their roles.
+- Enable or disable user accounts.
+- Approve, reject, and delete registration requests.
+- Revoke user sessions.
+
+## Security
+
+- Passwords are hashed using Argon2id.
+- JWT access tokens have a configurable expiration.
+- Sessions support server-side revocation.
+- Protected endpoints validate authentication and permissions.
+- Redis provides backend endpoint rate limiting.
+- Sensitive environment variables are excluded from Git.
+- The API container runs as a non-root user.
+
+## Useful Commands
+
+Check running containers:
 
 ```bash
-docker compose exec api python -m app.seed
+docker compose ps
 ```
 
-The seeder preserves author and post IDs from the JSON, creates categories
-from the JSON category names, parses timezone-aware `createdAt` values, and
-synchronizes PostgreSQL sequences. It inserts data only when the authors,
-categories, and posts tables are all empty. If any table already contains
-records, it skips without changing or deleting anything. Seeding is not run
-automatically at application startup.
-
-## Integration tests
-
-The test service is isolated behind the `test` Compose profile, so a normal
-`docker compose up` does not run tests. Run the entire suite with:
+View API logs:
 
 ```bash
-docker compose run --build --rm --no-deps tests
+docker compose logs -f api
 ```
 
-The testing image installs production and development dependencies, includes
-the backend and tests, then runs Pytest automatically. Testcontainers uses
-the mounted Docker socket to start a temporary PostgreSQL 16 container; the
-suite connects to its dynamically assigned address and never uses the
-development database service or volume. The test runner and temporary
-PostgreSQL container are cleaned up after the run, including normal test
-failures. Coverage results are printed in the terminal.
-
-The Docker socket grants the test container broad control of the host Docker
-Engine and is effectively a host-level privilege. It is mounted only into the
-dedicated `tests` service; run this service only with trusted test code and
-build context, preferably on an isolated development machine or CI runner.
-
-## Database migrations
-
-Generate a migration after changing SQLAlchemy models:
+Check database migrations:
 
 ```bash
-docker compose exec api alembic revision --autogenerate -m "describe the change"
+docker compose exec api alembic current
 ```
 
-Migration files are stored in the workspace under `alembic/versions/`.
-Review the generated `upgrade()` and `downgrade()` before applying them.
-
-Apply pending migrations:
+Apply database migrations:
 
 ```bash
 docker compose exec api alembic upgrade head
 ```
 
-Check the currently applied revision and migration history:
+Check dependency compatibility:
 
 ```bash
-docker compose exec api alembic current
-docker compose exec api alembic history
+docker compose exec api pip --no-cache-dir check
 ```
 
-Check whether model changes need a new migration:
+Stop the application:
 
 ```bash
-docker compose exec api alembic check
+docker compose down
 ```
 
-Roll back one revision:
+## Deployment
 
-```bash
-docker compose exec api alembic downgrade -1
-```
-
-Review the downgrade script and back up the database first. A downgrade may
-remove tables or columns and their data.
-
-## API
-
-Swagger UI: http://localhost:8000/docs
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/health` | Check database connectivity |
-| `GET` | `/authors` | List authors |
-| `GET` | `/authors/{author_id}` | Get an author |
-| `POST` | `/authors` | Create an author |
-| `GET` | `/categories` | List category names |
-| `GET` | `/categories/{category_id}` | Get a category |
-| `POST` | `/categories` | Create a category |
-| `GET` | `/posts` | Search, filter, and paginate posts |
-| `GET` | `/posts/{post_id}` | Get a post |
-| `POST` | `/posts` | Create a post |
-
-`GET /posts` supports `q`, `category`, `author`, `page`, and `page_size`.
-
-Example:
-
-```text
-GET /posts?q=testing&category=Testing&author=3&page=1&page_size=6
-```
-
-## Request examples
-
-Create an author:
-
-```json
-{
-  "name": "Emily Johnson",
-  "role": "Frontend developer"
-}
-```
-
-Create a category:
-
-```json
-{
-  "name": "Docker"
-}
-```
-
-Create a post:
-
-```json
-{
-  "title": "Getting started with Docker",
-  "body": "Docker packages an application and its dependencies.",
-  "category": "Docker",
-  "author_id": 1,
-  "cover_image": null
-}
-```
-
-## PostgreSQL
-
-Connect from the host:
-
-```text
-Host: localhost
-Port: 5432
-Database: value of POSTGRES_DB in .env
-User: value of POSTGRES_USER in .env
-Password: value of POSTGRES_PASSWORD in .env
-```
+The included Docker Compose configuration is intended for local development. Production deployment requires separate configuration, HTTPS, secure secret management, private database and Redis networking, and appropriate proxy settings.

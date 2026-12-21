@@ -7,9 +7,15 @@ from app.database import get_db
 from app.routers.authors import router as authors_router
 from app.routers.categories import router as categories_router
 from app.routers.posts import router as posts_router
-
+from app.routers.auth import router as auth_router
+from app.routers.registrations import router as registrations_router
+from app.routers.users import router as users_router
 
 app = FastAPI(title="Dev-Blog API", version="1.0.0")
+app.include_router(registrations_router)
+app.include_router(auth_router)
+app.include_router(users_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
